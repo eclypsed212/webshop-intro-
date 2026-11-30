@@ -24,15 +24,21 @@ if ($_SERVER["REQUEST_METHOD"] === "POST"){
        echo "Invalid email address!";
     
     }else {
-        echo "Registration data is valid!";
+        
         $password_hash = password_hash($_POST["password"], PASSWORD_DEFAULT);
         $sql = "INSERT INTO users (username, email, password)
                 VALUES (:username,:email, :password)";
         $stmt = $pdo->prepare($sql);
+        $stmt->execute([
+            ":username" => $username,
+            ":email" => $email,
+            ":password" => $password_hash
+        ]);
 
         echo "Username: " .htmlspecialchars($username);
         echo "<p>Email: " .htmlspecialchars($email) . "</p>";
         echo "<p>hashpass: " .htmlspecialchars($password_hash) . "</p>";
+        echo "Registration data is valid!";
 
     }   
 }

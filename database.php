@@ -48,7 +48,7 @@ try {
       $dbUsername,
       $dbPassword 
 );
-echo "Database connected successfully!";
+//echo "Database connected successfully!";
 
 }catch (PDOException $e) {
     error_log($e->getMessage());

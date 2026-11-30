@@ -9,43 +9,7 @@
     <title>Drow Ranger| Dota SHOP</title>
 </head>
 <body>
-    <header class="header">
-      <h1 class="head-text"><a href="index.html">Dota SHOP</a></h1>
-      <nav class="navigation">
-        <ul class="nav-list">
-          <li class="style_list"><a href="">Home</a></li>
-          <li class="style_list"><a href="./shop.html">Shop</a></li>
-          <li class="style_list"><a href="">Collection</a></li>
-          <li class="style_list"><a href="">About</a></li>
-        </ul>
-      </nav>
-      <div class="header-actions">
-        <form class="search-form" role="search">
-          <input
-            class="search_field"
-            type="search"
-            placeholder="Search Products"
-            aria-label="Search Products"
-          />
-          <button class="search" type="submit">Search</button>
-        </form>
-        <a class="" href="basket.html">
-          <img
-            class="basket"
-            src="./icons/index1/shopping-cart.svg"
-            alt="icon of basket"
-          />
-        </a>
-        <a class="" href="user.html">
-          <img
-            class="account"
-            src="./icons/index1/user.svg"
-            alt="icon of account icon "
-          />
-        </a>
-      </div>
-    </header>
-
+    <?php include "includes/header.php"; ?>
     <main class="product-page">
         <a href="index.html" class = "back-link">
             Back to Shop 

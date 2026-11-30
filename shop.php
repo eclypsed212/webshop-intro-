@@ -9,42 +9,7 @@
   <script src="./js/shop.js"></script>
   <title>Shop</title>
 </head>
-<header class="header">
-      <h1 class="head-text"><a href="index.html">Dota SHOP</a></h1>
-      <nav class="navigation">
-        <ul class="nav-list">
-          <li class="style_list"><a href="./index.html">Home</a></li>
-          <li class="style_list"><a href="./shop.html">Shop</a></li>
-          <li class="style_list"><a href="./collection.html">Collection</a></li>
-          <li class="style_list"><a href="./about.html">About</a></li>
-        </ul>
-      </nav>
-      <div class="header-actions">
-        <form class="search-form" role="search">
-          <input
-            class="search_field"
-            type="search"
-            placeholder="Search Products"
-            aria-label="Search Products"
-          />
-          <button class="search" type="submit">Search</button>
-        </form>
-        <a class="" href="basket.html">
-          <img
-            class="basket"
-            src="./icons/index1/shopping-cart.svg"
-            alt="icon of basket"
-          />
-        </a>
-        <a class="" href="user.html">
-          <img
-            class="account"
-            src="./icons/index1/user.svg"
-            alt="icon of account icon "
-          />
-        </a>
-      </div>
-    </header>
+<?php include "includes/header.php"; ?>
 <body>
     <main class="main shop-page">
       <section class = "section_1" id="figures">
@@ -267,49 +232,6 @@
       </section>
     </main>
 
-    <footer class="footer">
-      <div class="footer-container">
-        <div class="footer-brand">
-          <h2>DOTA<span>SHOP</span></h2>
-          <p> Your destination for Dota 2 collectibles,
-            clothing and accessories.
-          </p>
-        </div>
-        <div class="footer-links">
-          <h3>Quick Links</h3>
-          <ul>
-            <li><a href="./index.html">Home</a></li>
-            <li><a href="./shop.html">Shop</a></li>
-            <li><a href="./collection.html">Collections</a></li>
-            <li><a href="./about.html">About Us</a></li>
-          </ul>
-        </div>
-        <div class="footer-service">
-          <h3>Customer Service</h3>
-          <ul>
-            <li><a href="./contact.html">Contact Us</a></li>
-            <li><a href="./shipping.html">Shipping & Returns</a></li>
-            <li><a href="./faq.html">FAQ</a></li>
-          </ul>
-        </div>
-        <div class="footer-social">
-          <h3>Follow Us</h3>
-          <div class="social-icons">
-            <a href="" arial-label="Instagram">
-              <img src="./icons/index1/inst.svg" aria-label="Instagram">
-            </a>
-            <a href="" aria-label="Youtube">
-              <img src="./icons/index1/youtube.svg" aria-label="Youtube">
-            </a>
-            <a href="" aria-label="Twitch">
-              <img src="./icons/index1/twitch.svg" aria-label="Twitch">
-            </a>
-          
-      </div>
-      </div>
-      <div class="footer-bottom">
-        <p>© 2026 DOTA SHOP. School project.</p>
-      </div>
-    </footer>
+   <?php include "includes/footer.php"; ?>
 </body>
 </html>

@@ -9,6 +9,15 @@
   <script src="./js/shop.js"></script>
   <title>Shop</title>
 </head>
+<?php 
+require_once __DIR__ . "/database.php";
+$sql = "SELECT * FROM products";
+$stmt = $pdo->prepare($sql);
+$stmt->execute();
+$products = $stmt->fetchAll(PDO::FETCH_ASSOC);
+print_r($products);
+
+?>
 <?php include "includes/header.php"; ?>
 <body>
     <main class="main shop-page">

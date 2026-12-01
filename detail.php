@@ -11,14 +11,31 @@ $stmt ->execute([
 ]);
 
 $product = $stmt->fetch(PDO::FETCH_ASSOC);
+$pageTitle = $product["name"] ?? "Product not found";
+$pageCss = "detail_style.css";
+include "includes/header.php";
 
 ?>
 
-<?php if ($product){ ?>
-   <h1><?php echo htmlspecialchars($product["name"]); ?></h1>
-   <p><?php echo htmlspecialchars($product["price"]); ?> €</p>
-   <p><?php echo htmlspecialchars($product["description"]); ?></p>
+<main class = "detail-page">
+    <?php if($product) { ?>
+          <article class="product-detail">
+            <div class="product-image">
+                <img src="./images/<?php echo htmlspecialchars(["image"]); ?>"
+                     alt="<?php echo htmlspecialchars($product["name"]); ?>">
+            </div>
+            <div class="product-information">
+                <h1><?php echo htmlspecialchars($product["name"]); ?></h1>
+                <p class = "price">
+                €<?php echo number_format($product["price"], 2, "," , "."); ?>
+                </p>
+                <p class="description"><?php echo htmlspecialchars($product["description"] ?? ""); ?>
+                </p>
+                <button type = "button" class = "button-add-to-cart">Add to Cart</button> 
+                
+                    
 
+    
 
 <?php } else { ?>
     <p>Product not found </p>

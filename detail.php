@@ -21,7 +21,7 @@ include "includes/header.php";
     <?php if($product) { ?>
           <article class="product-detail">
             <div class="product-image">
-                <img src="./images/<?php echo htmlspecialchars(["image"]); ?>"
+                <img src="./images/<?php echo htmlspecialchars($product["image"]); ?>"
                      alt="<?php echo htmlspecialchars($product["name"]); ?>">
             </div>
             <div class="product-information">
@@ -31,14 +31,15 @@ include "includes/header.php";
                 </p>
                 <p class="description"><?php echo htmlspecialchars($product["description"] ?? ""); ?>
                 </p>
-                <button type = "button" class = "button-add-to-cart">Add to Cart</button> 
+                <button type = "button" class = "button-add-to-cart">Add to Cart</button>
                 
-                    
-
-    
+           </div>
+           </article>
 
 <?php } else { ?>
     <p>Product not found </p>
 
 <?php } ?>
 
+</main>
+<?php include "includes/footer.php"; ?>

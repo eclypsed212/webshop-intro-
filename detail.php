@@ -31,8 +31,10 @@ include "includes/header.php";
                 </p>
                 <p class="description"><?php echo htmlspecialchars($product["description"] ?? ""); ?>
                 </p>
-                <button type = "button" class = "button-add-to-cart">Add to Cart</button>
-                
+            <form action="./add_to_cart.php" method="POST">
+                <input type="hidden" name="id" value="<?php echo (int)$product["id"]; ?>">    
+                <button type = "submit" class = "button-add-to-cart">Add to Cart</button>
+           </form>
            </div>
            </article>
 

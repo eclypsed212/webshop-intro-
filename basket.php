@@ -34,7 +34,7 @@ include "includes/header.php";
         <a href ="./shop.php">Continue Shopping</a>
     
     <?php } else {?>
-    <div class = "basket-layot">
+    <div class = "basket-layout">
        <div class = "basket-container">
         <?php foreach ($products as $product) {
             $quantity = $cart[$product["id"]];
@@ -51,15 +51,30 @@ include "includes/header.php";
                     <p class="price">
                           €<?php echo number_format($product["price"], 2, "," , "."); ?>
                     </p>
-                    <p class = "quantity">
-                        Quantity: <?php echo $quantity; ?>
-                    </p>
+                    <form action="./update_cart.php" method="POST" class="quantity-form">
+                        <input type="hidden" name="id"
+                               value="<?php echo (int)$product["id"]; ?>">
+                        <button type="submit" name="action" value="decrease"> - </button>
+                        <span class="quantity">
+                            <?php echo $quantity; ?>
+                        </span>
+                        <button type="submit" name="action" value="increase"> + </button>
+                     </form>
+
                     <p class = "subtotal">
                         Subtotal:   €<?php echo number_format($subtotal, 2, "," , "."); ?>
                     </p>
+                    <form action="./remove_from_cart.php" method = "POST">
+                        <input type="hidden" name ="id"
+                               value ="<?php echo (int)$product["id"]; ?>">
+                        <button type="submit" class="remove-button">
+                            Remove
+                        </button>
+                    </form>
                    </div>
                </article>
             <?php } ?>
+              </div>
             <div class = "order-summary">
                 <h2>Order</h2>
                 <p>Total Items:<?php echo array_sum($cart); ?></p>

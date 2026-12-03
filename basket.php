@@ -5,6 +5,8 @@ session_start();
 require_once __DIR__ . "/database.php";
 
 $cart = $_SESSION["cart"] ?? [];
+$products = [];
+$total = 0;
 
 if(!empty($cart)){
     $ids = array_keys($cart);
@@ -32,8 +34,14 @@ include "includes/header.php";
         <a href ="./shop.php">Continue Shopping</a>
     
     <?php } else {?>
-       <div class = "bsket-container">
-        <?php foreach ($products as $product) {?>
+    <div class = "basket-layot">
+       <div class = "basket-container">
+        <?php foreach ($products as $product) {
+            $quantity = $cart[$product["id"]];
+            $subtotal = $product["price"] * $quantity;
+            $total += $subtotal;
+            
+            ?>
               <article class="basket-item">
                 <img src="./images/<?php echo htmlspecialchars($product["image"]); ?>"
                     alt="<?php echo htmlspecialchars($product["name"]); ?>">
@@ -44,12 +52,26 @@ include "includes/header.php";
                           €<?php echo number_format($product["price"], 2, "," , "."); ?>
                     </p>
                     <p class = "quantity">
-                        Quantity: <?php echo $cart[$product["id"]]; ?>
+                        Quantity: <?php echo $quantity; ?>
+                    </p>
+                    <p class = "subtotal">
+                        Subtotal:   €<?php echo number_format($subtotal, 2, "," , "."); ?>
                     </p>
                    </div>
                </article>
             <?php } ?>
+            <div class = "order-summary">
+                <h2>Order</h2>
+                <p>Total Items:<?php echo array_sum($cart); ?></p>
+                <p class = "total">
+                    Total:€<?php echo number_format($total, 2, "," , "."); ?>
+                </p>
+                <button type = "button" class = "checkout-button">
+                    Checkout
+                </button>
+                
         </div>
+    </div>
        <?php } ?>
 </main>
 

@@ -1,0 +1,125 @@
+.basket-page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 50px 20px;
+    color: white;
+
+}
+.basket-page h1 {
+    color:white;
+    font-size: 36px;
+    margin-bottom: 30px;
+
+}
+.basket-layout{
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap:30px;
+    align-items: start;
+}
+.basket-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+
+}
+.basket-item {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    padding: 20px;
+    background-color: #24242b;
+    border: 1px solid #393940;
+    border-radius: 12px;
+}
+
+.basket-item img{
+    width: 140px;
+    height: 140px;
+    object-fit: contain;
+    border-radius: 10px;
+    background-color: #1b1b20;
+    flex-shrink: 0;
+
+}
+.basket-info {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+    min-width: 0;
+
+}
+
+.basket-info h2{
+    font-size: 22px;
+    margin: 0;
+    overflow: wrap;
+}
+.basket-info p{
+    margin: 0;
+
+}
+.basket-info .price{
+    font-size: 18px;
+    color: #b5b5bf;
+}
+
+.basket-info .quantity{
+    font-size: 16px;
+    color: #b5b5bf;
+}
+
+.basket-info .subtotal{
+    font-size: 22px;
+    font-weight: 700;
+    color: #e34b4b;
+}
+
+.order-summary {
+    background-color: #24242b;
+    border: 1px solid #393940;
+    border-radius: 12px;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    position: sticky;
+    top: 20px;
+
+}
+.order-summary h2{
+    font-size: 24px;
+    margin: 0;
+}
+.order-summary p {
+    margin: 0;
+}
+.order-summary .total {
+    font-size: 14px;
+    font-weight: 700;
+    color: #e34b4b;
+    border-top: 1px solid #393940;
+    padding-top: 20px;
+
+
+}
+
+.checkout-button{
+    width: 100%;
+    padding: 15px;
+    background-color: #c92d32;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.checkout-button:hover{
+    background-color: #a92329;
+}

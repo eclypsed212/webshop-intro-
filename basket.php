@@ -84,7 +84,8 @@ include "includes/header.php";
                 <button type = "button" class = "checkout-button" id= "checkout-button" aria-expanded = "false" aria-controls="checkout-panel">
                     Checkout
                 </button>
-                <div class="checkout-content" id= "checkout-content" inert>
+                <div class="checkout-panel" id= "checkout-panel" inert >
+                    <div class="checkout-content">
                     <form class="checkout-form">
                         <h2>Shipping Information</h2>
                         <label for="fullname"> Full Name</label>
@@ -107,13 +108,11 @@ include "includes/header.php";
                         <button type="button" class="place-order-button">Place Order</button>
                      </form>
                     </div>
-                        
-
-
-                
+               </div>
         </div>
     </div>
        <?php } ?>
 </main>
+<script src= "./js/basket.js"></script>
 
 <?php include "includes/footer.php"; ?>

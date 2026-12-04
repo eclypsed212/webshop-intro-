@@ -169,9 +169,76 @@
 .remove-button:hover{
     background-color: #c92d32;
     color: white;
-    
+.checkout-panel{
+    display:grid;
+    grid-template-rows: 0fr;
+    opacity:0;
+    transition: grid-template-rows 0.4s ease, opacity 0.4s ease;
+
+}
+.checkout-panel.active {
+    grid-template-rows: 1fr;
+    opacity:1;
 }
 
+.checkout-content{
+    min-height: 0;
+    overflow:hidden;
+}
+
+
+.checkout-content {
+}
+.checkout-form { 
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-top:20px;
+    border-top: 1px solid #393940;
+}
+
+.checkout-form h2{
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.checkout-form label{
+    font-size: 14px;
+    color: #b5b5bf;
+}
+
+.checkout-form input,
+.checkout-form select{
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    background-color: #151519;
+    color: white;
+    border: 1px solid #393940;
+    border-radius: 6px;
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.3s;
+
+}
+
+.checkout-form input:focus,
+.checkout-form select:focus{
+    border-color: #c92d32;
+
+}
+.place-order-button {
+    padding: 15px;
+    margin-top: 10px;
+    background-color: #c92d32;
+    color: white;
+    border:none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    traa
+}
 @media (max-width:900px){
     .basket-layout{
         grid-template-columns: 1fr;

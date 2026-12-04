@@ -81,9 +81,35 @@ include "includes/header.php";
                 <p class = "total">
                     Total:€<?php echo number_format($total, 2, "," , "."); ?>
                 </p>
-                <button type = "button" class = "checkout-button">
+                <button type = "button" class = "checkout-button" id= "checkout-button" aria-expanded = "false" aria-controls="checkout-panel">
                     Checkout
                 </button>
+                <div class="checkout-content" id= "checkout-content" inert>
+                    <form class="checkout-form">
+                        <h2>Shipping Information</h2>
+                        <label for="fullname"> Full Name</label>
+                        <input type="text" id="fullname" name="fullname" required>
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required>
+                        <label for= "address">Address</label>
+                        <input type= "text" id="address" name= "address">
+
+                        <label for="postcode">Postal Code</label>
+                        <input type="text" id= "postcode" name="postcode" required>
+                        <label for="city">City</label>
+                        <input type="text" id="city" name="city" required>
+                        <label for="country">Country</label>
+                        <select id="country" name="country">
+                            <option value="NL">Netherlands</option>
+                            <option value="BE">Belgium</option>
+                            <option value="DE">Germany</option>
+                        </select>
+                        <button type="button" class="place-order-button">Place Order</button>
+                     </form>
+                    </div>
+                        
+
+
                 
         </div>
     </div>

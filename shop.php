@@ -1,14 +1,4 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="style/shop_style.css">
-  <link rel="stylesheet" href="style/style.css">
-  <link rel="icon" type="image/png" href="./assets/website_logo.png">
-  <script src="./js/shop.js"></script>
-  <title>Shop</title>
-</head>
+
 <?php 
 require_once __DIR__ . "/database.php";
 $sql = "SELECT * FROM products WHERE category = :category";

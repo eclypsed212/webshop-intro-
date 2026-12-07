@@ -157,6 +157,8 @@ body{
     border-radius: 10px;
     cursor: pointer;
     transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    text-decoration: none;
+    color:white;
 }
 .shop-button:hover{
     background-color: #e43c42;
@@ -171,9 +173,10 @@ body{
     outline-offset: 4px;
 }
 .shop-button a{
-    text-decoration: none;
-    color:white;
+    text-decoration:none;
+    color: white;
 }
+
 
 .hero{
     position: relative;
@@ -231,6 +234,9 @@ body{
 .products-card{
     display: flex;
     flex-direction: column;
+    transition: transform 0.3s ease;
+    position:relative;
+    cursor: pointer;
     
     
 }
@@ -239,9 +245,6 @@ body{
     flex-direction: column;
     flex:1;
     padding:15px;
-}
-.products-info .price {
-    margin-top: auto;
 }
 
 .products-info button{
@@ -266,7 +269,7 @@ body{
 }
 
 .products-container{
-    display:flex;
+    display:grid;
     grid-template-columns: repeat(5, minmax(0,1fr));
     gap:20px;
 }
@@ -338,27 +341,56 @@ body{
     padding-left: 10px;
 
 }
-.products-info price{
+.products-info .price{
     color: white;
     font-size: 20px;
     font-weight:700;
+    margin-top: auto;
 
 }
 .products-link{
+    display: flex;
+    flex-direction: column;
+    flex: 1;
     text-decoration: none;
     color:inherit;
 
+}
+.products-link::after{
+    content: "";
+    position: absolute;
+    inset: 0;
 }
 
 .products-link:hover h3{
     color:#c92d32;
 }
-.products-card{
-    transition: transform 0.3s ease;
 
-}
 .products-card:hover{
     transform: scale(1.05);
+}
+
+
+.product-cart-form{
+    position:relative;
+    z-index:1;
+    width:100%;
+    margin-top: auto;
+}
+
+.product-cart-form button{
+    width: 100%;
+    background-color: #c92d32;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 12px;
+    cursor: pointer;
+    margin-top: 12px;
+    transition: background-color 0.3s ease;
+}
+.product-cart-form button:hover{
+    background-color: #e43c42;
 }
 
 .featured{

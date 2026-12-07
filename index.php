@@ -11,7 +11,7 @@
     ]);
 
     $featuredProducts = $stmt->fetchAll(PDO::FETCH_ASSOC);
-
+    
 
 
     $pageTitle = "Dota SHOP";
@@ -49,55 +49,33 @@
       <section class = "featured">
         <h2 >Featured Items</h2>
         <div class = "products-container">
-            <article class="products-card drow-ranger">
-                <img src="./images/drow_ranger.png" alt="Drow-ranger">
+          <?php foreach ($featuredProducts as $product) { ?>
+        <article class="products-card">
+          <a class="products-link" href="./detail.php?id=<?php echo (int)$product["id"]; ?>"
+              aria-label="<?php echo htmlspecialchars($product["name"]); ?>" >
+            <img src="./images/<?php echo htmlspecialchars($product["image"]); ?>"
+                  alt="<?php echo htmlspecialchars($product["name"]); ?>">
                 <div class="products-info">
-                <a href ="./products.php" class = "products-link">
-                    <h3>Drow Ranger Figure</h3>
-                    <p>Premium collectible figure</p>
-                    </a>
-                    <p class = "price">€249,99</p>          
-                    <button type = "button">Add to Cart </button>
-                </div>
-            </article>
-            <article class="products-card frog">
-                <img src="./images/frog.png" alt="frog">
-                <div class="products-info">
-                    <h3>Frog Dota2</h3>
-                    <p>Small collectible figure</p>
-                    <p class="price">€59,99</p>
-                    <button type="button">Add to Cart</button>
-                </div>
-            </article>
-            <article class="products-card hoodie ">
-                <img src="./images/hoodie.jpg" alt="hoodie"> 
-                <div class = "products-info">
-                    <h3>Zip-Hoodie (The International Dota 2)</h3>
-                    <p>Zip-Hoodie with print of The International Dota 2(Merch)</p>
-                    <p class = "price">€45,99</p>
-                    <button type="button">Add to Cart</button>
-                </div>   
-            </article>
-            <article class="products-card keychain">
-              <img src="./images/gold_keycharm.png" alt="gold">
-              <div class="products-info">
-                <h3>Keychain with a gold rune</h3>
-                <p>Small keychain with a gold rune for your backpack</p>
-                <p class="price">€25,99</p>
-                <button type = "button">Add to Cart</button>
-              </div>
-            </article>
-            <article class = "products-card shadow_fiend">
-               <img src="./images/shadow_fiend.png" alt="shadow_fiend">
-            <div class = "products-info">
-              <h3>Shadowfiend Figure</h3>
-              <p>Premium collectible figure</p>
-              <p class="price">€349,99</p>
-              <button type = "button">Add to Cart</button>
-            </div>
-            </article>
-        </div>
-      </section>
+                  <h3>
+                    <?php echo htmlspecialchars($product["name"]); ?>
+                  </h3>
+                   <p>
+                    <?php echo htmlspecialchars($product["description"] ?? ""); ?>
+                   </p>
+            <p class="price">
+              €<?php echo number_format($product["price"], 2, ",", "."); ?>
+           </p>
+     </div>
+  </a>
+   <form action="./add_to_cart.php" method="POST" class="product-cart-form">
+      <input type ="hidden" name="id"
+             value="<?php echo (int)$product["id"]; ?>">
+      <button type="submit"> Add to cart</button>
+  </form>
+  </article>
+  <?php } ?>
+  </div>
+  </section>
     </main>
     <?php include "includes/footer.php";?>
   </body>

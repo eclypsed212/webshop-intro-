@@ -3,10 +3,11 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="./style/style.css">
-    <?php if(!empty($pageCss)) { ?>
-  <link rel="stylesheet" href="./style/<?php echo htmlspecialchars($pageCss); ?>">
-<?php } ?>
+    <link rel="stylesheet" href="./style/style.css?v=<?php echo filemtime(__DIR__ . '/../style/style.css'); ?>">
+    <?php if (!empty($pageCss)) { ?>
+        <link rel="stylesheet" href="./style/<?php echo htmlspecialchars($pageCss); ?>">
+    <?php } ?>
+    <link rel="stylesheet" href="./style/style.css?v=<?php echo filemtime(__DIR__ . '/../style/style.css'); ?>">
     <link rel="icon" type="image/png" href="./assets/website_logo.png">
     <script src="./js/js.js"></script>
     <title>Dota SHOP</title>

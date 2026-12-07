@@ -1,4 +1,19 @@
     <?php 
+    require_once __DIR__ . "/database.php";
+    $sql = "SELECT * FROM products WHERE image IN (?, ?, ?, ?, ?)";
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute([
+      "drow_ranger.png",
+      "frog.png",
+      "hoodie.jpg",
+      "gold_keycharm.png",
+      "shadow_fiend.png"
+    ]);
+
+    $featuredProducts = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+
+
     $pageTitle = "Dota SHOP";
     include "includes/header.php";
     ?>
@@ -18,16 +33,16 @@
       </section>
       <section class = "categories"> 
         <div class = "figures">
-            <img src = "./icons/index1/figur.svg" alt = "icon of figures">
+            <img src = "./assets/index1/figur.svg" alt = "icon of figures">
             <span>Figures</span>
         </div>
         <div class = "accessories">
-            <img src = "./icons/index1/accessories.svg" alt = "icon of accessories">
+            <img src = "./assets/index1/accessories.svg" alt = "icon of accessories">
             <span>Accessories</span>
 
         </div>
         <div class = "clothing">
-            <img src = "./icons/index1/clothing.svg" alt = "icon of clothing">
+            <img src = "./assets/index1/clothing.svg" alt = "icon of clothing">
             <span>Clothing</span>
         </div>
       </section>

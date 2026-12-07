@@ -2,6 +2,7 @@
 
 session_start();
 
+
 require_once __DIR__ . "/database.php";
 
 $cart = $_SESSION["cart"] ?? [];
@@ -86,7 +87,7 @@ include "includes/header.php";
                 </button>
                 <div class="checkout-panel" id= "checkout-panel" inert >
                     <div class="checkout-content">
-                    <form class="checkout-form">
+                    <form action="./place_order.php" method="POST" class="checkout-form">
                         <h2>Shipping Information</h2>
                         <label for="fullname"> Full Name</label>
                         <input type="text" id="fullname" name="fullname" required>
@@ -105,7 +106,7 @@ include "includes/header.php";
                             <option value="BE">Belgium</option>
                             <option value="DE">Germany</option>
                         </select>
-                        <button type="button" class="place-order-button">Place Order</button>
+                        <button type="submit" class="place-order-button">Place Order</button>
                      </form>
                     </div>
                </div>

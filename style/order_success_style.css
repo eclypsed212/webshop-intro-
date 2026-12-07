@@ -39,9 +39,80 @@
 .success-container h1{
     font-size: 32px;
     margin: 0;
+    animation: successAppear 0.6s ease-out;
 }
 
 
 .success-description{
+    color: #b5b5bf;
+    line-height: 1.6;
+    margin: 0;
     
+}
+.order-information{
+    width: 100%;
+    border-top: 1px solid #393940;
+    padding-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+
+}
+
+.order-row{
+    display: flex;
+    justify-content: space-between;
+    align-items:  center;
+
+}
+.order-status{
+    color: #29965b;
+}
+.order-total{
+    color: #e34b4b;
+    font-size: 22px;
+}
+.success-actions{
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.continue-button{
+    padding: 15px;
+    background-color: #c92d32;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight:600;
+    transition: background-color 0.3s;
+}
+
+.continue-button:hover{
+    background-color: #a92329;;
+}
+.home-link{
+    color: #b5b5bf;
+    text-decoration: none;
+}
+.home-link:hover{
+    color: white;
+}
+
+@keyframes successAppear{
+    from{
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to{
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce){
+    .success-container{
+        animation:none;
+    }
 }

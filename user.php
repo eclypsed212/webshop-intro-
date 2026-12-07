@@ -6,7 +6,7 @@
     <title>User</title>
     <link rel="stylesheet" href="./style/style.css">
     <link rel="stylesheet" href="./style/user_style.css">
-    <link rel="icon" type="image/png" href="./icons/website_logo.png">
+    <link rel="icon" type="image/png" href="./assets/website_logo.png">
    
 </head>
 <body>

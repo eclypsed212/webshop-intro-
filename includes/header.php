@@ -7,7 +7,7 @@
     <?php if(!empty($pageCss)) { ?>
   <link rel="stylesheet" href="./style/<?php echo htmlspecialchars($pageCss); ?>">
 <?php } ?>
-    <link rel="icon" type="image/png" href="./icons/website_logo.png">
+    <link rel="icon" type="image/png" href="./assets/website_logo.png">
     <script src="./js/js.js"></script>
     <title>Dota SHOP</title>
   </head>
@@ -35,14 +35,14 @@
         <a class="" href="basket.php">
           <img
             class="basket"
-            src="./icons/index1/shopping-cart.svg"
+            src="./assets/index1/shopping-cart.svg"
             alt="icon of basket"
           />
         </a>
         <a class="" href="user.php">
           <img
             class="account"
-            src="./icons/index1/user.svg"
+            src="./assets/index1/user.svg"
             alt="icon of account icon "
           />
         </a>

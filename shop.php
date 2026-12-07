@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="style/shop_style.css">
   <link rel="stylesheet" href="style/style.css">
-  <link rel="icon" type="image/png" href="./icons/website_logo.png">
+  <link rel="icon" type="image/png" href="./assets/website_logo.png">
   <script src="./js/shop.js"></script>
   <title>Shop</title>
 </head>

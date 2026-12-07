@@ -27,13 +27,13 @@
           <h3>Follow Us</h3>
           <div class="social-icons">
             <a href="" aria-label="Instagram">
-              <img src="./icons/index1/inst.svg" aria-label="Instagram">
+              <img src="./assets/index1/inst.svg" aria-label="Instagram">
             </a>
             <a href="" aria-label="Youtube">
-              <img src="./icons/index1/youtube.svg" aria-label="Youtube">
+              <img src="./assets/index1/youtube.svg" aria-label="Youtube">
             </a>
             <a href="" aria-label="Twitch">
-              <img src="./icons/index1/twitch.svg" aria-label="Twitch">
+              <img src="./assets/index1/twitch.svg" aria-label="Twitch">
             </a>
           
       </div>

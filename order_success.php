@@ -1,20 +1,27 @@
 <?php 
 
+session_start();
+
+if(!isset($_SESSION["order_total"])){
+    header("Location: ./basket.php");
+    exit;
+}
+$total = $_SESSION["order_total"];
 
 $pageTitle = "Order Confirmation";
-$pageCss = "order_success.css"
+$pageCss = "order_success_style.css";
 
-include "include/header.php";
+include "includes/header.php";
 
 
 ?>
 
 <main class="order-success-page">
     <section class="success-container">
-        <div>
+        <div class="success-icon">
             &#10003;
         </div>
-        <h1> Thank you foor your order!</h1>
+        <h1> Thank you for your order!</h1>
         <p class = "success-description">
             Your order has been successfully placed.
         </p>
@@ -30,7 +37,8 @@ include "include/header.php";
         </div>
         <div class="order-row">
             <span> Total</span>
-            <strong class="order-total"> 249,99</strong>
+            <strong class="order-total">€<?php echo number_format($total, 2, ",", "."); ?>
+            </strong>
      </div>
    </div>
   <div class="success-actions">

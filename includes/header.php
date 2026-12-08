@@ -7,10 +7,9 @@
     <?php if (!empty($pageCss)) { ?>
         <link rel="stylesheet" href="./style/<?php echo htmlspecialchars($pageCss); ?>">
     <?php } ?>
-    <link rel="stylesheet" href="./style/style.css?v=<?php echo filemtime(__DIR__ . '/../style/style.css'); ?>">
     <link rel="icon" type="image/png" href="./assets/website_logo.png">
     <script src="./js/js.js"></script>
-    <title>Dota SHOP</title>
+   <title><?php echo htmlspecialchars($pageTitle ?? "Dota SHOP"); ?></title>
   </head>
   <body>
 <header class="header">

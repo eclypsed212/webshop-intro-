@@ -61,13 +61,25 @@ if (count($products) !== count($ids)){
 }
 
 $total = 0;
-
+$orderItems =[];
 foreach($products as $product){
     $quantity = $cart[$product["id"]];
     $subtotal = $product["price"] * $quantity;
     $total += $subtotal;
+
+    $orderItems[] = [
+        "name" => $product["name"],
+        "price" => $product["price"],
+        "quantity" => $quantity,
+        "subtotal" => $subtotal
+    ];
 }
 
-$_SESSION["order_total"] = $total;
+$_SESSION["order"] = [
+    "fullname" => $fullname,
+    "items" => $orderItems,
+    "total" => $total
+];
+unset($_SESSION["cart"]);
 header("Location: ./order_success.php", true, 303);
 exit;

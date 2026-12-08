@@ -100,6 +100,35 @@
     color: white;
 }
 
+.order-products{
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding: 20px 0;
+    border-top: 1px solid #393940;
+    border-bottom: 1px solid #393940;
+}
+.order-products h3{
+    margin: 0;
+    font-size: 20px;
+}
+.order-product{
+    background-color: #1b1b20;
+    border-radius: 8px;
+    padding: 15px;
+
+}
+.order-product h4{
+    margin: 0 0 10px;
+    font-size: 16px;
+    color: white;
+
+}
+
+.order-product span{
+    color: #b8b8c0;
+}
+
 @keyframes successAppear{
     from{
         opacity: 0;

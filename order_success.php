@@ -2,11 +2,16 @@
 
 session_start();
 
-if(!isset($_SESSION["order_total"])){
+if(!isset($_SESSION["order"])){
     header("Location: ./basket.php");
     exit;
 }
-$total = $_SESSION["order_total"];
+
+$order = $_SESSION["order"];
+$fullnamee = $order["fullname"];
+$orderItems = $order["items"];
+$total = $order["total"];
+
 
 $pageTitle = "Order Confirmation";
 $pageCss = "order_success_style.css";
@@ -21,7 +26,7 @@ include "includes/header.php";
         <div class="success-icon">
             &#10003;
         </div>
-        <h1> Thank you for your order!</h1>
+        <h1> Thank you, <?php echo htmlspecialchars($fullnamee); ?></h1>
         <p class = "success-description">
             Your order has been successfully placed.
         </p>
@@ -35,6 +40,26 @@ include "includes/header.php";
             <span>Order status</span>
             <strong class ="order-status">Confirmed</strong>
         </div>
+        <div class="order-products">
+    <h3>Ordered Products</h3>
+
+    <?php foreach ($orderItems as $item) { ?>
+        <div class="order-product">
+            <h4>
+                <?php echo htmlspecialchars($item["name"]); ?>
+            </h4>
+            <div class="order-row">
+                <span>
+                    <?php echo (int)$item["quantity"]; ?>
+                    × €<?php echo number_format($item["price"], 2, ",", "."); ?>
+                </span>
+                <strong>
+                    €<?php echo number_format($item["subtotal"], 2, ",", "."); ?>
+                </strong>
+            </div>
+        </div>
+    <?php } ?>
+</div>
         <div class="order-row">
             <span> Total</span>
             <strong class="order-total">€<?php echo number_format($total, 2, ",", "."); ?>

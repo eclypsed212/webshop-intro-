@@ -81,11 +81,16 @@ body{
     
 }
 
-.nav-list a{
-    color:white;
+.nav-list a {
+    color: white;
     text-decoration: none;
-    font-family: 'Inter';
     font-weight: 800;
+    position: relative;
+    transition: color 0.3s ease;
+}
+.nav-list a:hover,
+.nav-list a:focus-visible {
+    color: #e43c42;
 }
 
 .header-actions{
@@ -260,6 +265,7 @@ body{
 .products-info button:hover{
     background-color: #e43c42;
 }
+
 .products-card img{
     padding-top: 20px ;
     display: block;
@@ -482,13 +488,107 @@ footer {
     }
 }
 
-@media (max-width: 600px){
-    .footer-container{
+@media (max-width: 400px){
+    .products-container{
         grid-template-columns: 1fr;
     }
-    footer{
-        padding:40px 20px 20px;
+    .products-card img{
+        height: 250px;
+    }
+    .hero-content h2{
+        font-size: 24px;
     }
 }
 
+@media (max-width: 600px){
+    .header {
+        flex-direction: column;
+        padding: 15px;
+        gap: 15px;
+    }
+    .nav-list {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+    .header-actions {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+    .search-form {
+        width: 100%;
+        max-width: none;
+    }
+    .hero {
+        height: 350px;
+    }
+    .hero-content {
+        left: 5%;
+        right: 5%;
+    }
+    .hero-content h2 {
+        font-size: 28px;
+    }
+    .hero-content p {
+        font-size: 14px;
+    }
+    .categories {
+        flex-direction: column;
+        align-items: center;
+        padding: 20px;
+        gap: 10px;
+    }
+    .categories > div {
+        width: 100%;
+    }
+    .featured {
+        padding: 20px;
+    }
+    .products-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+    }
+    .products-card img {
+        height: 180px;
+    }
+    .products-info {
+        padding: 10px;
+    }
+    .products-info h3 {
+        font-size: 16px;
+    }
+   
+}
+
+
+@media (max-width:1100px){
+    .header{
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+        padding: 20px;
+    }
+    .head-text{
+        white-space: nowrap;
+        margin: 0;
+    }
+    .head-text a {
+        padding-left:0;
+
+    }
+    .nav-list{
+        gap: 25px;
+    }
+    .header-actions{
+        width: 100%;
+        justify-content: center;
+    }
+    .search-form{
+        width: 100%;
+        max-width: 500px;
+    }
+    .products-container{
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
 

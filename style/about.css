@@ -1,7 +1,12 @@
+
+
+/* Main background and text color */
 .about-page {
     background-color: #101014;
     color: white;
 }
+
+/* about hero section */
 .about-hero {
     text-align: center;
     padding: 100px 20px ;
@@ -17,6 +22,8 @@
     font-size:48px;
     margin:20px 0;
 }
+
+/*Limiit the text width and center it */
 .about-intro {
     max-width: 650px;
     margin: 0 auto;
@@ -25,6 +32,8 @@
     line-height: 1.7;
 
 }
+
+/* About story section */
 .about-story {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -34,8 +43,8 @@
     margin: 0 auto;
     padding: 90px 30px;
 }
-.about-image {
-}
+
+/* Fill the image area without stretching the image */
 .about-image img{
     display: block;
     width:100%;
@@ -47,23 +56,32 @@
     font-size: 36px ;
     margin: 15px 0 25px;
 }
+
+/* Style paragraphs except the about label */
 .about-content > p:not(.about-label){
     color: #a3a3ad;
     line-height: 1.8;
     margin-bottom: 15px;
 }
+
+/*Our values section */
 .about-values > h2 {
     font-size: 36px;
     text-align: center;
     margin-bottom: 40px;
 
 }
+
+
+/* Display value cards in three equal columns */
 .values-container {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap:25px;
 
 }
+
+/*Value card design */
 .value-card {
     background-color: #24242b;
     border: 1px solid #393940;
@@ -71,9 +89,13 @@
     padding: 35px 25px;
     transition: border-color 0.3s ease;
 }
+
+/* Change the border color when hovering over a card */
 .value-card:hover{
     border-color: #c92d32;
 }
+
+
 .value-card h3{
     font-size: 20px;
     margin-bottom: 15px;
@@ -82,6 +104,8 @@
     color: #a3a3ad;
     line-height: 1.7;
 }
+
+/* Call to action section */
 .about-cta {
     background-color: #19191f;
     text-align: center;
@@ -96,6 +120,8 @@
     margin-bottom: 30px;
     
 }
+
+/* Call to action button design */
 .about-button {
     display: inline-block;
     padding: 15px 35px;
@@ -111,6 +137,8 @@
 
 
 }
+
+/* Make the button background transparent on hover */
 .about-button:hover{
     background-color: #c92d32;
     background-color: transparent;

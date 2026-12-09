@@ -51,7 +51,7 @@ include "includes/header.php";
             <div class="order-row">
                 <span>
                     <?php echo (int)$item["quantity"]; ?>
-                    × €<?php echo number_format($item["price"], 2, ",", "."); ?>
+                     €<?php echo number_format($item["price"], 2, ",", "."); ?>
                 </span>
                 <strong>
                     €<?php echo number_format($item["subtotal"], 2, ",", "."); ?>

@@ -29,16 +29,36 @@ if ($_SERVER["REQUEST_METHOD"] === "POST"){
         $sql = "INSERT INTO users (username, email, password)
                 VALUES (:username,:email, :password)";
         $stmt = $pdo->prepare($sql);
+        
+     try{ 
         $stmt->execute([
             ":username" => $username,
             ":email" => $email,
             ":password" => $password_hash
         ]);
+     } catch (PDOException $e){
+        error_log($e->getMessage());
+        exit("Registration failed. Please try again.");
+     }
 
-        echo "Username: " .htmlspecialchars($username);
-        echo "<p>Email: " .htmlspecialchars($email) . "</p>";
-        echo "<p>hashpass: " .htmlspecialchars($password_hash) . "</p>";
-        echo "Registration data is valid!";
+  //Check if email already exists
+        $sql = "SELECT id FROM users WHERE email = :email";
+        $stmt = $pdo->prepare($sql);
+        $stmt->execute([
+            ":email" => $email
+        ]);
+        $user = $stmt->fetch(PDO::FETCH_ASSOC);
+         if($user){
+                exit("This email is already registered!");
+            }
+        
+           
+        
+
+        //Redirect to login page 
+
+       header("Location: ./user.php?registered=1", true, 303);
+       exit;
 
     }   
 }

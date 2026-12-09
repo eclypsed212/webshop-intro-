@@ -1,3 +1,6 @@
+
+
+ /*Shopping cart page */
 .basket-page {
     max-width: 1200px;
     margin: 0 auto;
@@ -11,12 +14,16 @@
     margin-bottom: 30px;
 
 }
+
+/*Create two columns for products and order summary */
 .basket-layout{
     display: grid;
     grid-template-columns: minmax(0, 2fr) minmax(0,1fr);
     gap:30px;
     align-items: start;
 }
+
+/* display basket items vertically */
 .basket-container {
     display: flex;
     flex-direction: column;
@@ -24,6 +31,8 @@
 
 
 }
+
+/* Basket product cardss */
 .basket-item {
     display: flex;
     align-items: center;
@@ -34,6 +43,8 @@
     border-radius: 12px;
 }
 
+
+/*keep the full image visible and prevent it from shriking */
 .basket-item img{
     width: 140px;
     height: 140px;
@@ -43,6 +54,8 @@
     flex-shrink: 0;
 
 }
+
+/* display product information vertically */
 .basket-info {
     display: flex;
     flex-direction: column;
@@ -52,6 +65,7 @@
 
 }
 
+/* allow long product names to wrap */
 .basket-info h2{
     font-size: 22px;
     margin: 0;
@@ -71,12 +85,15 @@
     color: #b5b5bf;
 }
 
+/*highlight the total price of each product */
 .basket-info .subtotal{
     font-size: 22px;
     font-weight: 700;
     color: #e34b4b;
 }
 
+
+/*order summary */
 .order-summary {
     background-color: #24242b;
     border: 1px solid #393940;
@@ -85,7 +102,7 @@
     display: flex;
     flex-direction: column;
     gap: 20px;
-
+    /*keep the summary visible while scrolling*/
     position: sticky;
     top: 20px;
 
@@ -97,6 +114,8 @@
 .order-summary p {
     margin: 0;
 }
+
+/*highlight the total order price */
 .order-summary .total {
     font-size: 26px;
     font-weight: 700;
@@ -107,6 +126,7 @@
 
 }
 
+/*checkout button */
 .checkout-button{
     width: 100%;
     padding: 15px;
@@ -125,13 +145,16 @@
 }
 
 
+ /* Product quantity controls */
 
+ /*Place quantity buttons and number in one row */
 .quantity-form{
     display:flex;
     align-items: center;
     gap:12px;
 
 }
+/*Increase and decrease buttons*/
 .quantity-form button{
     width: 35px;
     height: 35px;
@@ -143,9 +166,13 @@
     cursor: pointer;
     transition: background-color 0.3s;
 }
+
+
 .quantity-form button:hover{
     background-color: #c92d32;
 }
+
+/*Keep the quantity number centered*/
 .quantity-form .quantity{
     min-width: 25px;
     text-align: center;
@@ -155,6 +182,8 @@
 
 }
 
+
+/* Remove product button */
 .remove-button{
     padding: 8px;
     background-color: transparent;
@@ -172,6 +201,10 @@
 }
 
 
+/*Checkout panel animation */
+
+
+/*Hide the checkout panel by default*/
 .checkout-panel{
     display:grid;
     grid-template-rows: 0fr;
@@ -179,16 +212,23 @@
     transition: grid-template-rows 0.4s ease, opacity 0.4s ease;
 
 }
+
+/*show the panel when JavaScript adds the active class*/
 .checkout-panel.active {
     grid-template-rows: 1fr;
     opacity:1;
 }
 
+/*allow the content to collapse and hide overflowing elements*/
 .checkout-content{
     min-height: 0;
     overflow:hidden;
 }
 
+
+ /*Shipping information form*/
+
+ /*Display form fields vertically*/
 .checkout-form { 
     display: flex;
     flex-direction: column;
@@ -207,6 +247,7 @@
     color: #b5b5bf;
 }
 
+/*apply the same design to inputs and select fields*/
 .checkout-form input,
 .checkout-form select{
     width: 100%;
@@ -222,11 +263,14 @@
 
 }
 
+/*Highlight the selected form field*/
 .checkout-form input:focus,
 .checkout-form select:focus{
     border-color: #c92d32;
 
 }
+
+/*Place order button*/
 .place-order-button {
     padding: 15px;
     margin-top: 10px;
@@ -242,16 +286,23 @@
 
 .place-order-button:hover{
     background-color: #a92329;
+
+
+/*Responsive design*/
 }
+
+/* Display the basket and summary in one column on smaller screens */
 @media (max-width:900px){
     .basket-layout{
         grid-template-columns: 1fr;
     }
+     /*Disable sticky positioning on smaller screens*/
     .order-summary{
         position: static;
     }
 }
 
+/* Reduce spacing, image sizes and font sizes on mobile devices */
 @media (max-width: 500px){
     .basket-page{
         padding: 20px 15px;

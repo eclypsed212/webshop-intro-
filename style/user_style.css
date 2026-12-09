@@ -1,3 +1,5 @@
+
+/*Center the account container on the page*/
 .account-section{
     width:100%;
     max-width: 420px;
@@ -12,15 +14,21 @@
     text-align: center;
     margin-bottom: 30px;
 }
+
+
+/*display form elements vertically*/
 .account-section form{
     display: flex;
     flex-direction: column;
     gap:15px;
 }
+/*form labels*/
 .account-section label{
     color: white;
     font-size:14px;
 }
+
+/*style the input fields*/
 .account-section input{
     padding: 12px;
     background-color: #151519;
@@ -29,6 +37,8 @@
     border-radius: 6px;
     font-size: 14px;
 }
+
+/*change the border color when an input is selected*/
 .account-section input:focus{
     outline: none;
     border-color: #c92d32;
@@ -44,24 +54,34 @@
     transition: 0.3s;
 
 }
+
+/*change the button background color on hover */
 .account-section button:hover{
     background-color: #a92328;
 }
 
+
+/*hide the account section when it has the hidden attribute*/
 .account-section[hidden]{
     display: none;
 }
+
+/*text below the account form*/
 .account-switch{
     margin-top: 25px;
     color: #a3a3ad;
     text-align: center;
     font-size:14px;
 }
+
+/*link to switch between login and registration*/
 .account-switch a{
     color: #c92d32;
     text-decoration: none;
     font-weight: 600;
 }
+
+/*underline the link on hover*/
 .account-switch a:hover{
     text-decoration: underline;
 }

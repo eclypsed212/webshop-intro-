@@ -1,16 +1,26 @@
 <?php
 
+
+//Connect to the database
 require_once __DIR__ . "/database.php";
 
+
+//Get the product ID from the URL
 $id = $_GET["id"] ?? 0;
 
+
+//Find the product in the database by its ID
 $sql = "SELECT * FROM products WHERE id = :id";
 $stmt = $pdo->prepare($sql);
 $stmt ->execute([
     ":id" => $id
 ]);
 
+
+//Get the product information as an associative array
 $product = $stmt->fetch(PDO::FETCH_ASSOC);
+
+//Set the page title and stylesheet
 $pageTitle = $product["name"] ?? "Product not found";
 $pageCss = "detail_style.css";
 include "includes/header.php";
@@ -18,7 +28,8 @@ include "includes/header.php";
 ?>
 
 <main class = "detail-page">
-    <?php if($product) { ?>
+    
+    <?php if($product) { // Display product details if the product exists ?>
           <article class="product-detail">
             <div class="product-image">
                 <img src="./images/<?php echo htmlspecialchars($product["image"]); ?>"

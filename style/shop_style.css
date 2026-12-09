@@ -1,31 +1,46 @@
+
+
+/*Display products in three equal columns */
 .shop-page .products-container{
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 25px;
 }
 
+/*display products in four equal columns */
 .shop-page .products-container1 {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 25px;
     margin-top: 25px;
 }
+
+/* Add smooth movement and border color transitions */
 .shop-page .products-card{
     transition: transform 0.3s ease, border-color 0.3s ease;
 }
+
+
+/*Move the card upwards and change its border color on hover*/
 .shop-page .products-card:hover{
     transform: translateY(-8px);
     border-color: #c92d32;
 
 }
+
+/*Figures section heading*/
 .shop-page .section_1 h2{
     padding-left: 45px;
     font-size: 36px;
 }
+
+/*clothing section heading*/
 .shop-page .section_2 h2{
     padding-left: 45px;
     font-size: 36px;
 }
+
+/* Accessories section heading */
 .shop-page .section_3 h2{
     padding-left: 45px;
     font-size: 36px;

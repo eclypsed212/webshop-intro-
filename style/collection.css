@@ -1,10 +1,15 @@
+
+
+ /*Collection page*/
 .collection-page {
     background-color: #101014;
     color: white;
-    min-height:100hv;
+    min-height:100vh;
 
 
 }
+
+/*Collection hero section*/
 .collection-hero {
     text-align: center;
     padding: 90px 20px 50px;
@@ -19,6 +24,7 @@
     font-size: 48px;
     margin-bottom: 20px;
 }
+/*limit the description width and center the text*/
 .collection-discription {
     color:#a3a3ad;
     font-size:17px;
@@ -26,17 +32,25 @@
     margin: 0 auto;
     line-height: 1.6;
 }
+
+/*Collection layot*/
+
+/* Limit the section width and center it */
 .collection-section {
     max-width: 1300px;
     margin: 0 auto;
     padding: 40px 30px 90px;
 }
+
+/*Create a grid with three equal columns*/
 .collection-grid {
     display: grid;
-    grid-template-columns: repeat(3 minmax(0,1fr));
+    grid-template-columns: repeat(3, minmax(0,1fr));
     gap: 25px;
 
 }
+
+/*collection cards*/
 .collection-card {
     background-color: #24242b;
     border: 1px solid #393940;
@@ -44,10 +58,13 @@
     overflow: hidden;
     transition: transform 0.3s ease, border-color 0.3s ease;
 }
+/*Move the card and change its border color on hover*/
 .collection-card:hover{
-    transform: translate(-8px);
+    transform: translateY(-8px);
     border-color: #c92d32;
 }
+
+/*keep the full image visible without stretching it*/
 .collection-card img{
     display: block;
     width: 100%;
@@ -56,9 +73,13 @@
     padding: 20px;
     transition: transform 0.3s ease;
 }
+/*slightly increase the image size on hover*/
 .collection-card:hover img{
     transform: scale(1.05);
 }
+
+
+/*collection information */
 .collection-info {
     padding: 25px;
 }
@@ -71,6 +92,7 @@
     line-height: 1.6;
     margin-bottom: 25px;
 }
+/*Style the collection link as a button*/
 .collection-info a{
     display: inline-block;
     background-color: #c92d32;
@@ -83,16 +105,25 @@
     transition: background-color 0.3s ease;
 
 }
+
+/*Change the button background color on hover*/
 .collection-info a:hover{
     background-color: #e43c42;
 }
 
+
+  /*Responsive design*/
+
+
+/* Display two columns on smaller screens*/
 @media(max-width: 900px){
     .collection-grid{
-        grid-template-columns: repeat(2,minmax(0,1fr));
+        grid-template-columns: repeat(2, minmax(0,1fr));
     }
 
 }
+
+/*Display one column and reduce spacing on mobile devices */
 @media (max-width: 600px){
     .collection-grid{
         grid-template-columns: 1fr;
@@ -108,7 +139,7 @@
 }
 
 
-
+/*Enable smooth scrolling */
 html{
     scroll-behavior: smooth;
 }

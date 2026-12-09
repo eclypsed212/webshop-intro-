@@ -5,14 +5,20 @@ session_start();
 
 require_once __DIR__ . "/database.php";
 
+
+//get the shopping cart from the session
 $cart = $_SESSION["cart"] ?? [];
 $products = [];
 $total = 0;
 
-if(!empty($cart)){
-    $ids = array_keys($cart);
-    $placeholders = implode(",", array_fill(0, count($ids), "?"));
 
+//get product information if the cart is not empty
+if(!empty($cart)){
+     //get all product IDs from the cart
+    $ids = array_keys($cart);
+    //create SQL placeholders for each product ID
+    $placeholders = implode(",", array_fill(0, count($ids), "?"));
+     //Get all products from the database using a prepared statement
     $sql = "SELECT * FROM products WHERE id IN ($placeholders)";
     $stmt = $pdo->prepare($sql);
     $stmt -> execute($ids);
@@ -20,6 +26,7 @@ if(!empty($cart)){
 }
 
 
+//set the page title and stylesheet
 $pageTitle = "Shopping Cart";
 $pageCss = "basket_style.css";
 
@@ -29,7 +36,7 @@ include "includes/header.php";
 
 <main class="basket-page">
     <h1>Shopping Cart</h1>
-    <?php if (empty($cart)){ ?>
+    <?php if (empty($cart)){ // Display a message if the shopping cart is empty ?>
         <p>Your cart is empty.</p>
 
         <a href ="./shop.php">Continue Shopping</a>
@@ -37,9 +44,13 @@ include "includes/header.php";
     <?php } else {?>
     <div class = "basket-layout">
        <div class = "basket-container">
-        <?php foreach ($products as $product) {
-            $quantity = $cart[$product["id"]];
+         
+        <?php foreach ($products as $product) { // Display each product in the shopping cart
+
+         // Get the product quantity and calculate its subtotal
+            $quantity = $cart[$product["id"]]; 
             $subtotal = $product["price"] * $quantity;
+            // Add the subtotal to the total order price
             $total += $subtotal;
             
             ?>

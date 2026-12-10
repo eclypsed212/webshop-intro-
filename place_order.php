@@ -84,11 +84,35 @@ foreach($products as $product){
     ];
 }
 
+
+
+$orderNumber = random_int(100000, 999999);
+$sql = "INSERT INTO orders 
+        (order_number, fullname, email, address, postcode, city, country, items, total)
+        VALUES 
+        (:order_number,:fullname, :email, :address, :postcode, :city, :country, :items, :total)";
+
+
+$stmt = $pdo->prepare($sql);
+
+$stmt->execute([
+    ":fullname" => $fullname,
+    ":email" => $email,
+    ":address" => $address,
+    ":postcode" => $postcode,
+    ":city" => $city,
+    ":country" => $country,
+    ":items" => json_encode($orderItems),
+    ":total" => $total,
+    ":order_number" => $orderNumber
+]);
+
 //save the order information in the session
 $_SESSION["order"] = [
     "fullname" => $fullname,
     "items" => $orderItems,
-    "total" => $total
+    "total" => $total,
+    "order_number" => $orderNumber
 ];
 //clear the shopping cart after placing the order
 unset($_SESSION["cart"]);

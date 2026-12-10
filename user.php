@@ -1,3 +1,7 @@
+<?php
+session_start();
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -11,9 +15,39 @@
 </head>
 <body>
     <main>
+        <?php if(isset($_SESSION["user_id"])) {?>
+     <section class="account-section profile-section">
+        <h1> My account</h1>
+        <div class= "profile-avatar">
+            <img src="./assets/index1/user.svg" alt="profile">
+        </div>
+        <h2> Welcome, <?php echo htmlspecialchars($_SESSION["username"]); ?>!</h2>
+        <span class = "profile-status">Logged in</span>
+        <div class="profile-info">
+            <div class="profile-row">
+                <span>Username</span>
+                <p><?php echo htmlspecialchars($_SESSION["username"]); ?></p>
+        </div>
+        <div class="profile-row">
+            <span>Email address</span>
+            <p><?php echo htmlspecialchars($_SESSION["email"]); ?></p>
+        </div>
+      </div>
+    <div class="profile-actions">
+        <a href="./shop.php" class="continue-shopping">Continue Shopping</a>
+      <form action ="./logout.php" method="POST">
+        <button type="submit" class="logout-button">
+            Logout
+        </button>
+      </form>
+   </div>
+</section>
+
+
+    <?php } else { ?>
         <section class="account-section" id="login-section">
             <h1>Login</h1>
-            <form action="#" method="post">
+            <form action="./login.php" method="post">
                 <label for="email">Email</label>
                 <input type="email" id="email" name="email" placeholder="Enter your email" required>
                 <label for="password">Password</label>
@@ -44,8 +78,12 @@
             </p>
         </section>
 
-    
+    <?php } ?>
     </main>
-     <script src="./js/login.js"></script>
+     <?php if(!isset($_SESSION["user_id"])){?>
+         <script src="./js/login.js"></script>
+    <?php } ?>
+        
+     
 </body>
 </html>

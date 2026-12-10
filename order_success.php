@@ -11,6 +11,7 @@ $order = $_SESSION["order"];
 $fullnamee = $order["fullname"];
 $orderItems = $order["items"];
 $total = $order["total"];
+$orderNumber = $order["order_number"];
 
 
 $pageTitle = "Order Confirmation";
@@ -34,7 +35,7 @@ include "includes/header.php";
             <h2>Order Information</h2>
             <div class="order-row">
                 <span>Order number</span>
-                <strong>#0001</strong>
+                <strong>#<?php echo(int)$orderNumber; ?></strong>
             </div>
         <div class="order-row">
             <span>Order status</span>
